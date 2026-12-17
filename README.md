@@ -1,16 +1,17 @@
 # Meal-log prototypes: logging a meal by photo (PB Health, formerly Fitterfly)
 
-Three clickable, phone-sized prototypes of the same job: logging lunch from a photo. Each flow has its own folder. All three use the same theme, the same scenario data and the same five test tasks, so they can be compared fairly.
+Clickable, phone-sized prototypes of the same job: logging lunch from a photo. The repository now holds the final prototype, Flow 4. The three initial flows it was built from used the same scenario data and the same five test tasks; they were removed from `main` after Flow 4 was built and remain in the git history.
 
 | Flow | The idea | Live link |
 |---|---|---|
-| [Flow 1: Ask before saving](flow-1-ask-before-saving/) | The photo is a draft. The app asks how much of each food you ate, then saves. | [flow-1-ask-before-saving](https://codewtirtha.github.io/meal-log-prototypes/flow-1-ask-before-saving/) |
-| [Flow 2: Show the estimate](flow-2-show-the-estimate/) | The app shows what it found, what it assumed and how sure it is: outlines on the photo, grams, "Sure" or "Check this", ranges. | [flow-2-show-the-estimate](https://codewtirtha.github.io/meal-log-prototypes/flow-2-show-the-estimate/) |
-| [Flow 3: One meal card](flow-3-one-meal-card/) | Fewest steps. From the photo on, every screen is a state of one meal card, and each change updates the nutrition at once. | [flow-3-one-meal-card](https://codewtirtha.github.io/meal-log-prototypes/flow-3-one-meal-card/) |
+| Flow 1: Ask before saving | The photo is a draft. The app asks how much of each food you ate, then saves. | Removed (in the git history) |
+| Flow 2: Show the estimate | The app shows what it found, what it assumed and how sure it is: outlines on the photo, grams, "Sure" or "Check this", ranges. | Removed (in the git history) |
+| Flow 3: One meal card | Fewest steps. From the photo on, every screen is a state of one meal card, and each change updates the nutrition at once. | Removed (in the git history) |
+| [Flow 4: Final prototype](flow-4-final/) | Built after the evaluation of Flows 1 to 3: Flow 3's card, Flow 1's question only for containers, household amounts for plates, tags about the amount, and the meal so far pinned above Save. | [flow-4-final](https://codewtirtha.github.io/meal-log-prototypes/flow-4-final/) |
 
-The site root, <https://codewtirtha.github.io/meal-log-prototypes/>, is a plain list of the three links without the flow names, so it can be shown to participants.
+The site root, <https://codewtirtha.github.io/meal-log-prototypes/>, is a plain link to the final prototype, so it can be shown to participants.
 
-Each flow's README has its nine screens and a screen-by-screen table of what the brief asked for and where it is.
+Flow 4's folder has its own README describing its screens.
 
 ## Test tasks (the same in every flow)
 
@@ -94,7 +95,7 @@ Type: Inter for text and Poppins for headings, as in the app screens. Both are e
 ## Repository layout
 
 ```
-index.html                     site root: neutral links to the three flows
+index.html                     site root: a plain link to the final prototype
 shared/
   theme.css                    the palette (CSS variables) and every shared component
   core.js                      scenario data, nutrition maths, food score, icons,
@@ -102,9 +103,8 @@ shared/
   fonts.css                    Inter and Poppins, embedded
   img/                         the biscuit-tub photo and two close-ups; yesterday's lunch plate
                                (rice, dal, aloo gobi) and three close-ups; example plate; breakfast
-flow-1-ask-before-saving/      index.html (page + Flow 1 styles), flow.js (screens), README.md, preview.jpg
-flow-2-show-the-estimate/      the same for Flow 2
-flow-3-one-meal-card/          the same for Flow 3
+flow-4-final/                  the final prototype: index.html (page + styles), flow.js (screens),
+                               README.md, preview.jpg
 tools/take_screenshots.py      screenshots of every screen, start to end
 ```
 
@@ -112,7 +112,7 @@ There is no build step: edit a file, refresh the page.
 
 ## Open it on your computer
 
-Download or clone the repository and double-click `flow-1-ask-before-saving/index.html` (or the other flows). Keep the `shared` folder next to the flow folders: every flow loads its theme, fonts and photos from there.
+Download or clone the repository and double-click `flow-4-final/index.html`. Keep the `shared` folder next to the flow folder: the flow loads its theme, fonts and photos from there.
 
 You can also serve the folder locally:
 
@@ -120,7 +120,7 @@ You can also serve the folder locally:
 python3 -m http.server 8000
 ```
 
-then open <http://localhost:8000/flow-1-ask-before-saving/>.
+then open <http://localhost:8000/flow-4-final/>.
 
 ## Put it online with GitHub Pages
 
@@ -129,15 +129,15 @@ This repository is published with GitHub Pages from the `main` branch. To set it
 1. On GitHub, open the repository, then **Settings → Pages**.
 2. Under **Build and deployment**, choose **Source: Deploy from a branch**, **Branch: `main`**, folder **`/ (root)`**, then **Save**.
 3. Wait a minute or two. The **Actions** tab shows a run called "pages build and deployment"; when it has a green tick, the site is live at <https://codewtirtha.github.io/meal-log-prototypes/>.
-4. Share the flow links from the table above.
+4. Share the Flow 4 link from the table above.
 
 Every push to `main` republishes the site by itself. Browsers can keep an old copy for up to 10 minutes, so check changes in a private window.
 
 Good to know:
 
-- Links are case-sensitive, and each flow must stay in its folder with its `index.html`; the `shared` folder must stay at the top level.
+- Links are case-sensitive, and the flow must stay in its folder with its `index.html`; the `shared` folder must stay at the top level.
 - On a free GitHub account, Pages sites come from public repositories, so anyone can see every file here.
-- To publish under another account: create a public repository, upload everything in this folder (keeping the folders), then do steps 1 to 3. The links become `https://<your-username>.github.io/<repository-name>/flow-1-ask-before-saving/` and so on.
+- To publish under another account: create a public repository, upload everything in this folder (keeping the folders), then do steps 1 to 3. The links become `https://<your-username>.github.io/<repository-name>/flow-4-final/`.
 
 ## Screenshots
 
@@ -145,7 +145,7 @@ Good to know:
 
 ```bash
 pip install websocket-client pillow
-python3 tools/take_screenshots.py --previews
+python3 tools/take_screenshots.py --flows 4 --previews
 ```
 
 The pictures go to `~/Downloads/meal-log-prototype-screenshots/<flow folder>/`.
@@ -201,4 +201,4 @@ Made to all three flows at once; nothing else was changed:
 
 ## Earlier designs
 
-The two earlier prototypes, Design 1 ("simplified") and Design 2 ("detailed"), were replaced by these three flows. They are kept in the git history under the tag `designs-v1`.
+The two earlier prototypes, Design 1 ("simplified") and Design 2 ("detailed"), were replaced by three flows. They are kept in the git history under the tag `designs-v1`. Flows 1 to 3 were then replaced by the final prototype, Flow 4, and are kept in the git history before the commit that removed them.
