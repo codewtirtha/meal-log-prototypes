@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Screenshot every screen of the three meal-log flows, start to end.
+"""Screenshot every screen of a meal-log flow, start to end.
 
 Drives the system Google Chrome in headless mode over the DevTools protocol,
 so nothing has to be installed except the `websocket-client` package
@@ -9,7 +9,10 @@ steps through the flow with the page's own actions (window.PROTO) and saves
 the phone, 393 x 852 pt at 3x (1179 x 2556 px, the iPhone 15 size).
 
 Usage:
-    python3 tools/take_screenshots.py [OUT_DIR] [--flows 1,2,3] [--scale 3]
+    python3 tools/take_screenshots.py [OUT_DIR] [--flows 4] [--scale 3]
+
+Only Flow 4 (flow-4-final) is still in the repository; the settings for
+Flows 1 to 3 are kept for use with an older checkout from the git history.
 
 OUT_DIR defaults to ~/Downloads/meal-log-prototype-screenshots. One folder per
 flow is written inside it, plus a board image with screens 1-9 left to right.
@@ -168,6 +171,40 @@ FLOWS = {
             ("Task 5g - Meal card, curd added, live summary", CURD + "; " + SCROLL_TO.format(sel="#live", off=200), None),
             ("Task 5h - Meal card, saved", "PROTO.hideToast(); PROTO.act('save')", None),
             ("Task 5i - Meal card, insights", "PROTO.hideToast(); " + SCROLL_TO.format(sel="#insights", off=0), None),
+        ],
+    },
+    4: {
+        "folder": "flow-4-final",
+        "name": "Flow 4 - Final prototype",
+        "steps": [
+            ("Screen 1 - Home", "", 1),
+            ("Screen 2 - Home, Meal card with Today and Yesterday", SCROLL_TO.format(sel="#mealCard", off=150), None),
+            ("Screen 3 - Log meal sheet with coach mark", "PROTO.act('openLog')", 2),
+            ("Screen 4 - Camera", "PROTO.act('takePhoto')", None),
+            ("Screen 4b - Your recent photos", "PROTO.act('gallery')", None),
+            ("Screen 5 - Meal card, analysing", TUB, 3),
+            ("Screen 6a - Tub, how many did you eat", "PROTO.act('finishAnalysis')", None),
+            ("Screen 6b - Tub, not sure of the food", SCROLL_TO.format(sel=".f4-unsure", off=230), None),
+            ("Task 1a - Crackers changed to 10, pinned summary", "document.querySelector('#screen .body').scrollTop = 0; " + CHANGE_FIRST.format(n=4, d=-1), 4),
+            ("Task 1b - Check before saving", "PROTO.act('save')", 5),
+            ("Task 1c - Saved, with Undo and next step", "PROTO.act('ateAllSave')", 6),
+            ("Task 1d - Saved, what you ate", SCROLL_TO.format(sel=".f4-sub", off=12), None),
+            ("Task 2a - Insights, nutrients", SCROLL_TO.format(sel="#insights", off=0), None),
+            ("Task 2b - How we worked this out", "PROTO.act('howSaved')", None),
+            ("Task 3a - Edit foods, crackers changed to 12", "PROTO.closeSheet(); PROTO.act('editCard'); " + CHANGE_FIRST.format(n=2, d=1), None),
+            ("Task 3b - Changes saved", "PROTO.act('save')", None),
+            ("Task 4a - Analysing a new photo", "PROTO.act('done'); PROTO.act('openLog'); PROTO.act('takePhoto'); PROTO.act('shoot')", None),
+            ("Task 4b - Stop logging", "PROTO.act('finishAnalysis'); PROTO.act('discard')", None),
+            ("Task 4c - Home, nothing new saved", "PROTO.act('discardYes'); PROTO.hideToast(); " + SCROLL_TO.format(sel="#mealCard", off=150), None),
+            ("Task 5a - Plate, how much did you eat", "PROTO.act('openLog'); PROTO.act('takePhoto'); " + PLATE + "; PROTO.act('finishAnalysis')", None),
+            ("Task 5b - Rice set to half", "PROTO.act('frac', {id: PROTO.S.draft.items[0].id, f: '0.5'})", 7),
+            ("Task 5c - Aloo gobi, not sure of the food", SCROLL_TO.format(sel=".f4-unsure", off=300), None),
+            ("Task 5d - Changed to aloo matar", "PROTO.act('pickFood', {id: PROTO.S.draft.items[2].id, k: 'aloo_matar'})", None),
+            ("Task 5e - Add a food, search", "PROTO.act('addFoodOpen'); PROTO.S.addQuery = 'curd'; PROTO.render()", 8),
+            ("Task 5f - Curd added, pinned summary", "PROTO.act('addFood', {k: 'curd'}); " + SCROLL_END, None),
+            ("Task 5g - Saved to yesterday", "PROTO.act('save')", 9),
+            ("Task 5h - Saved, nutrients", SCROLL_TO.format(sel="#insights", off=0), None),
+            ("Task 5i - Home, Yesterday", "PROTO.act('done'); PROTO.hideToast(); " + SCROLL_TO.format(sel="#mealCard", off=150), None),
         ],
     },
 }
@@ -377,7 +414,7 @@ def make_board(n, out, saved):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("out", nargs="?", default=str(pathlib.Path.home() / "Downloads" / "meal-log-prototype-screenshots"))
-    ap.add_argument("--flows", default="1,2,3")
+    ap.add_argument("--flows", default="4")
     ap.add_argument("--scale", type=float, default=3)
     ap.add_argument("--previews", action="store_true", help="also refresh preview.jpg in each flow folder")
     a = ap.parse_args()
